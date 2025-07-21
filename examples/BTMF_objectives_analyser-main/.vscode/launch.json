@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run BE and FE",
+            "type": "node",
+            "request": "launch",
+            "preLaunchTask": "Run BE and FE",
+            "program": "${workspaceFolder}/FE/node_modules/.bin/npm",
+            "args": ["run", "dev"],
+            "cwd": "${workspaceFolder}/FE",
+            "console": "integratedTerminal",
+            "runtimeExecutable": "npm"
+        }
+    ]
+}
