@@ -5,7 +5,7 @@ Configuration management for the contract analysis system.
 import os
 import logging
 from typing import Optional
-from python_dotenv import load_dotenv
+from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
