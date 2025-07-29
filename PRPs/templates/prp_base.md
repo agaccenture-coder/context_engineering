@@ -79,19 +79,20 @@ Examples:
 
 ```
 
-### list of tasks to be completed to fullfill the PRP in the order they should be completed
+### list of tasks to be completed to fullfill the PRP in the order they should be completed 
+#### NOTE: explain subtasks in detail and include any relevant detail to avoid ambiguity. Include as many subtasks as necessary to convey all relevant details.
 
 ```yaml
 Task 1:
-MODIFY src/existing_module.py:
-  - FIND pattern: "class OldImplementation"
-  - INJECT after line containing "def __init__"
-  - PRESERVE existing method signatures
+  - 1.1 MODIFY src/existing_module.py:
+    - 1.1.1 FIND pattern: "class OldImplementation"
+    - 1.1.2 INJECT after line containing "def __init__" (additional details)
+    - 1.1.3 PRESERVE existing method signatures
 
-CREATE src/new_feature.py:
-  - MIRROR pattern from: src/similar_feature.py
-  - MODIFY class name and core logic
-  - KEEP error handling pattern identical
+  - 1.2 CREATE src/new_feature.py:
+    - 1.2.1 MIRROR pattern from: src/similar_feature.py
+    - 1.2.2 MODIFY class name and core logic (extra details and explanation)
+    - 1.2.3 KEEP error handling pattern identical (examples)
 
 ...(...)
 
