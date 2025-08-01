@@ -196,8 +196,36 @@ class AzureSearchService:
             
             # Upload documents in batches
             batch_size = 50
+
+            VALID_FIELDS = {
+                "id", "chunk_id", "document_id",
+                "content", "content_vector",
+                "section_type", "section_title",
+                "page_numbers", "cross_references",
+                "confidence_score",
+                "is_definition", "is_cola_clause",
+                "is_financial", "is_date_reference",
+                "extraction_timestamp",
+            }
+
+            COLLECTION_FIELDS = {"content_vector", "page_numbers", "cross_references"}
+
+            # This basically makes sure its all in the expected input for the index (found from get_schema.py)
+
+            def normalise(doc: dict) -> dict:
+                # strip anything the index doesn’t recognise
+                doc = {key: value for key, value in doc.items() if key in VALID_FIELDS}
+
+                # make sure collection fields are arrays
+                for name in COLLECTION_FIELDS:
+                    if name in doc and not isinstance(doc[name], list):
+                        doc[name] = [doc[name]]
+
+                return doc
+
             for i in range(0, len(documents), batch_size):
-                batch = documents[i:i + batch_size]
+                batch = [normalise(d) for d in documents[i : i + batch_size]]
+
                 result = self.search_client.upload_documents(documents=batch)
                 
                 # Check for failures
