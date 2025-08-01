@@ -7,7 +7,7 @@ Handles environment variables and provides typed configuration classes.
 import os
 from dataclasses import dataclass
 from typing import List, Optional
-from python_dotenv import load_dotenv
+from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
@@ -47,7 +47,7 @@ class AzureOpenAIConfig:
     api_key: str
     deployment_name: str
     embedding_deployment: str
-    api_version: str = "2024-10-21"
+    api_version: str
     
     def __post_init__(self):
         if not self.endpoint:
@@ -101,7 +101,8 @@ class Config:
             endpoint=os.getenv("AZURE_OPENAI_ENDPOINT", ""),
             api_key=os.getenv("AZURE_OPENAI_API_KEY", ""),
             deployment_name=os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME", "gpt-4o"),
-            embedding_deployment=os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "text-embedding-ada-002")
+            embedding_deployment=os.getenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "text-embedding-ada-002"),
+            api_version=os.getenv("AZURE_OPENAI_API_VERSION", "")
         )
         
         self.file_processing = FileProcessingConfig(

@@ -289,7 +289,7 @@ def list_documents():
         return jsonify({"error": "Document listing failed"}), 500
 
 @bp.route('/search', methods=['POST'])
-def search_documents():
+async def search_documents():
     """
     Search through processed documents.
     
@@ -396,7 +396,7 @@ def export_data():
         return jsonify({"error": "Export failed"}), 500
 
 @bp.route('/documents/<document_id>', methods=['DELETE'])
-def delete_document(document_id: str):
+async def delete_document(document_id: str):
     """
     Delete a document and its analysis results.
     

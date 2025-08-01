@@ -21,7 +21,7 @@ from azure.search.documents.indexes.models import (
     VectorSearchAlgorithmConfiguration,
     HnswAlgorithmConfiguration,
     SemanticConfiguration,
-    SemanticSettings,
+    SemanticSearch,
     SemanticPrioritizedFields,
     SemanticField,
     SearchFieldDataType
@@ -137,7 +137,7 @@ class AzureSearchService:
                 )
             )
             
-            semantic_settings = SemanticSettings(configurations=[semantic_config])
+            semantic_settings = SemanticSearch(configurations=[semantic_config])
             
             # Create the index
             index = SearchIndex(

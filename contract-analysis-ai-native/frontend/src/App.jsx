@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import {
   Description as DescriptionIcon,
-  Batch as BatchIcon,
+  BatchPrediction as BatchIcon,
   Close as CloseIcon,
 } from '@mui/icons-material';
 

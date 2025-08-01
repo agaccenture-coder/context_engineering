@@ -35,7 +35,7 @@ class DocumentProcessor:
         self.client = DocumentIntelligenceClient(
             endpoint=config.endpoint,
             credential=AzureKeyCredential(config.api_key),
-            api_version=config.api_version
+            # api_version=config.api_version
         )
         logger.info("Document processor initialized")
     
@@ -95,7 +95,7 @@ class DocumentProcessor:
                 poller = self.client.begin_analyze_document(
                     "prebuilt-contract",
                     AnalyzeDocumentRequest(bytes_source=file.read()),
-                    features=["OCR_HIGH_RESOLUTION"]  # Better for scanned documents
+                    # features=["OCR_HIGH_RESOLUTION"]  # Better for scanned documents
                 )
             
             # Get results with timeout handling
