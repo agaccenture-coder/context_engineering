@@ -71,8 +71,8 @@ def initialize_services():
         logger.info("Initializing Azure Search service...")
         search_service = AzureSearchService(config.search, config.openai)
         
-        # Create search index if it doesn't exist
-        logger.info("Ensuring search index exists...")
+        # Create search index if it doesn't exist (or recreate if dimensions are wrong)
+        logger.info("Ensuring search index exists with correct dimensions...")
         asyncio.run(search_service.create_index_if_not_exists())
         
         # Initialize Contract Extractor

@@ -1,0 +1,50 @@
+=== RAW DOCUMENT INTELLIGENCE RESULT SUMMARY ===
+
+Documents found: 1
+
+Document 1:
+  - Document type: contract
+  - Fields found: 3
+    * Title: DocumentField
+      Confidence: 0.999
+    * Parties: DocumentField
+      Confidence: None
+    * Jurisdictions: DocumentField
+      Confidence: None
+
+Pages found: 6
+  Page 1:
+    - Lines: 26
+    - Words: 187
+  Page 2:
+    - Lines: 47
+    - Words: 250
+  Page 3:
+    - Lines: 37
+    - Words: 262
+  Page 4:
+    - Lines: 29
+    - Words: 228
+  Page 5:
+    - Lines: 27
+    - Words: 223
+  Page 6:
+    - Lines: 24
+    - Words: 133
+
+Paragraphs found: 138
+  Paragraph 1:
+    - Role: ParagraphRole.PAGE_HEADER
+    - Content preview: IT SERVICE AGREEMENT Between GlobalTechOps Solutions, Inc. And FinTrust Investment Bank
+  Paragraph 2:
+    - Role: ParagraphRole.SECTION_HEADING
+    - Content preview: 1.1 Definitions
+  Paragraph 3:
+    - Role: None
+    - Content preview: In this Agreement, the following definitions shall apply:
+  Paragraph 4:
+    - Role: None
+    - Content preview: "Agreement": means this IT Service Agreement, including all appendices and amendments.
+  Paragraph 5:
+    - Role: None
+    - Content preview: "Effective Date": refers to the date on which this Agreement is signed and becomes enforceable.

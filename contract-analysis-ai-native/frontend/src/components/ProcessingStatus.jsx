@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Paper,
   Typography,
@@ -29,23 +29,12 @@ import { PROCESSING_STATUS, APP_CONFIG } from '../config.js';
 
 const ProcessingStatus = ({ documents, onStatusUpdate, onError }) => {
   const [expandedCards, setExpandedCards] = useState({});
-  const [pollingDocuments, setPollingDocuments] = useState(new Set());
+  const pollingDocumentsRef = useRef(new Set());
 
-  useEffect(() => {
-    // Start polling for documents that need it
-    documents.forEach(doc => {
-      if (doc.status === PROCESSING_STATUS.PENDING || doc.status === PROCESSING_STATUS.PROCESSING) {
-        if (!pollingDocuments.has(doc.documentId)) {
-          startPolling(doc.documentId);
-        }
-      }
-    });
-  }, [documents]);
+  const startPolling = useCallback(async (documentId) => {
+    if (pollingDocumentsRef.current.has(documentId)) return;
 
-  const startPolling = async (documentId) => {
-    if (pollingDocuments.has(documentId)) return;
-
-    setPollingDocuments(prev => new Set([...prev, documentId]));
+    pollingDocumentsRef.current.add(documentId);
 
     try {
       await pollDocumentStatus(
@@ -63,13 +52,20 @@ const ProcessingStatus = ({ documents, onStatusUpdate, onError }) => {
         onError(error);
       }
     } finally {
-      setPollingDocuments(prev => {
-        const newSet = new Set(prev);
-        newSet.delete(documentId);
-        return newSet;
-      });
+      pollingDocumentsRef.current.delete(documentId);
     }
-  };
+  }, [onStatusUpdate, onError]);
+
+  useEffect(() => {
+    // Start polling for documents that need it, only when documents change
+    documents.forEach(doc => {
+      if (doc.status === PROCESSING_STATUS.PENDING || doc.status === PROCESSING_STATUS.PROCESSING) {
+        if (!pollingDocumentsRef.current.has(doc.documentId)) {
+          startPolling(doc.documentId);
+        }
+      }
+    });
+  }, [documents, startPolling]);
 
   const toggleExpanded = (documentId) => {
     setExpandedCards(prev => ({

@@ -317,6 +317,16 @@ class BatchProcessor:
             # Step 1: Document Intelligence analysis
             logger.info(f"Running Document Intelligence analysis for {document_id}")
             document_data = asyncio.run(self.document_processor.analyze_contract(file_path))
+            
+            # Debug: Log what we got from document processor
+            logger.info(f"Document processor returned type: {type(document_data)}")
+            if isinstance(document_data, dict):
+                logger.info(f"Document data keys: {list(document_data.keys())}")
+                if 'raw_text' in document_data:
+                    logger.info(f"raw_text present, length: {len(document_data['raw_text'])}")
+            else:
+                logger.error(f"Document processor returned unexpected type: {type(document_data)}")
+            
             self._update_document_status(document_id, "processing", 30)
             
             # Step 2: Intelligent chunking

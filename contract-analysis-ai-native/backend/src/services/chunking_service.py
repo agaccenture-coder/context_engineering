@@ -103,7 +103,17 @@ class ChunkingService:
         Returns:
             List of ContractChunk objects
         """
+        if not document_id or document_id.strip() == "":
+            raise ValueError(f"Invalid document_id: {document_id}")
         try:
+            # Debug: Log what we received
+            logger.info(f"Chunking service received document_data keys: {list(document_data.keys()) if isinstance(document_data, dict) else type(document_data)}")
+            if isinstance(document_data, dict):
+                if 'raw_text' in document_data:
+                    logger.info(f"raw_text length: {len(document_data['raw_text'])}")
+                if 'sections' in document_data:
+                    logger.info(f"sections count: {len(document_data['sections'])}")
+            
             chunks = []
             
             # First, try to chunk by identified sections
@@ -119,12 +129,28 @@ class ChunkingService:
             self._extract_cross_references(chunks)
             
             logger.info(f"Created {len(chunks)} chunks for document {document_id}")
+            
+            # Debug logging for chunk IDs
+            if chunks:
+                logger.info(f"Sample chunk IDs: {[c.chunk_id for c in chunks[:3]]}")
+                empty_ids = [i for i, c in enumerate(chunks) if not c.chunk_id or c.chunk_id.strip() == ""]
+                if empty_ids:
+                    logger.error(f"Found {len(empty_ids)} chunks with empty IDs at positions: {empty_ids[:5]}")
+            
             return chunks
             
         except Exception as e:
             logger.error(f"Chunking failed for document {document_id}: {str(e)}")
             # Fallback to simple text chunking
-            return self._chunk_by_text(document_data.get("raw_text", ""), document_id)
+            fallback_text = document_data.get("raw_text", "") if isinstance(document_data, dict) else str(document_data)
+            logger.warning(f"Using fallback text chunking. Text type: {type(fallback_text)}, length: {len(fallback_text) if isinstance(fallback_text, str) else 'N/A'}")
+            # If document_data is not a dict or doesn't have raw_text, we have a problem
+            if not isinstance(document_data, dict) or not document_data.get("raw_text"):
+                logger.error(f"Document data is not in expected format. Type: {type(document_data)}")
+                # Convert the whole thing to string as last resort
+                if not isinstance(fallback_text, str):
+                    fallback_text = str(document_data)
+            return self._chunk_by_text(fallback_text, document_id)
     
     def _chunk_by_sections(self, sections: List[Dict], document_id: str) -> List[ContractChunk]:
         """

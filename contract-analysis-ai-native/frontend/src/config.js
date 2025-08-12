@@ -13,7 +13,7 @@ export const APP_CONFIG = {
   MAX_BATCH_SIZE: 50,
   
   // UI settings
-  POLLING_INTERVAL_MS: 2000, // Status polling interval
+  POLLING_INTERVAL_MS: 5000, // Status polling interval (reduced from 2000ms)
   NOTIFICATION_TIMEOUT_MS: 5000,
   
   // Table settings
